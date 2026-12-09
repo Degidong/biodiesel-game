@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lab Biodiesel 3D - Transesterifikasi Dua Tahap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="loading"><div class="load-box"><div class="spinner"></div><p>Menyiapkan laboratorium 3D...</p></div></div>
+
+<header id="topbar">
+  <div class="brand"><span class="logo">⚗️</span><div><b>Lab Biodiesel 3D</b><small>Transesterifikasi Dua Tahap</small></div></div>
+  <div class="stats">
+    <div class="stat"><small>Skor</small><b id="score">1000</b></div>
+    <div class="stat"><small>Rendemen</small><b id="yield">96%</b></div>
+    <button id="btnSpeed" class="icon" title="Percepat waktu simulasi">⏩ ×1</button>
+    <button id="btnCam" class="icon" title="Reset kamera">🎥</button>
+    <button id="btnSound" class="icon" title="Suara">🔊</button>
+    <button id="btnHelp" class="icon" title="Bantuan">❔</button>
+  </div>
+</header>
+
+<nav id="phases"><ol id="phaseList"></ol><div class="pbar"><i id="pfill"></i></div></nav>
+
+<aside id="gauges" class="panel">
+  <div class="g-title" id="gTitle">Pemanas</div>
+  <div class="temp"><b id="tempVal">27.0°C</b><span id="tempTarget"></span></div>
+  <div class="bar"><i id="tempFill"></i><u id="tempBand"></u></div>
+  <div class="status" id="status">-</div>
+  <div class="timer" id="timerBox"><small id="timeLabel">Waktu reaksi (simulasi)</small><b id="timeVal">00:00</b><div class="bar slim"><i id="timeFill"></i></div></div>
+  <div class="ctl" id="ctl">
+    <label>Daya pemanas <output id="powerVal">0%</output></label>
+    <input type="range" id="power" min="0" max="100" value="0">
+    <button id="btnStir" class="toggle">🌀 Pengaduk: MATI</button>
+  </div>
+</aside>
+
+<section id="card" class="panel">
+  <div class="c-head"><span class="badge" id="stepNo">Langkah</span><span class="phase" id="phaseName"></span></div>
+  <h2 id="stepTitle"></h2>
+  <p id="stepText"></p>
+  <p class="hint" id="stepHint"></p>
+  <div id="action"></div>
+  <details id="why"><summary>💡 Kenapa langkah ini penting?</summary><p id="whyText"></p></details>
+</section>
+
+<div id="toast"></div>
+<div id="tip"></div>
+
+<div id="intro" class="modal show">
+  <div class="modal-box">
+    <h1>⚗️ Lab Biodiesel 3D</h1>
+    <p class="sub">Buat biodiesel lewat <b>transesterifikasi dua tahap</b> langkah demi langkah, persis seperti di slide praktikum.</p>
+    <ul>
+      <li>🖱️ <b>Klik objek</b> yang ditunjuk panah kuning untuk melakukan langkah.</li>
+      <li>🔄 <b>Seret</b> untuk memutar kamera, <b>scroll / cubit</b> untuk zoom.</li>
+      <li>🔥 Atur <b>daya pemanas</b> dan <b>pengaduk</b> di panel kanan agar suhu tepat.</li>
+      <li>💡 Buka "Kenapa langkah ini penting?" untuk memahami alasannya.</li>
+    </ul>
+    <p class="flow">Tahap 1 (80% metoksida) → Tahap 2 (20%) → Pencucian 3× → Pengeringan vakum</p>
+    <button id="btnStart" class="primary big">▶ Mulai Praktikum</button>
+  </div>
+</div>
+
+<div id="result" class="modal">
+  <div class="modal-box">
+    <h1>🎉 Biodiesel Jadi!</h1>
+    <div class="stars" id="stars"></div>
+    <div class="res-grid">
+      <div><small>Skor</small><b id="rScore"></b></div>
+      <div><small>Rendemen</small><b id="rYield"></b></div>
+      <div><small>Biodiesel</small><b id="rVol"></b></div>
+    </div>
+    <p id="rMsg"></p>
+    <ol class="recap">
+      <li>Transesterifikasi tahap 1: metoksida 80%, 60°C, 1 jam, pisahkan gliserol</li>
+      <li>Transesterifikasi tahap 2: metoksida 20%, 60°C, 1 jam, pisahkan gliserol</li>
+      <li>Pencucian air hangat 50°C, 3 kali, volume 30% dari minyak, sampai pH 7</li>
+      <li>Pengeringan vakum 100°C selama 30 menit sampai jernih</li>
+    </ol>
+    <button id="btnAgain" class="primary big">🔁 Main Lagi</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>window.THREE||document.write('<script src="lib/three.min.js"><\/script><script src="lib/OrbitControls.js"><\/script>');</script>
+<script src="java.js"></script>
+</body>
+</html>
